@@ -8,7 +8,7 @@ public class Trabajador {
 	private String nivelEscolar;
 	private String cargo;
 	
-	// Crea un trabajador y establece sus datos personales y laborales.
+	// Crea un trabajador y establece sus  datos personales y laborales.
 	public Trabajador(String nombre, String id, String CI, float salario, String nivelEscolar, String cargo){
 		this.setNombre(nombre);
 		this.id = id;
