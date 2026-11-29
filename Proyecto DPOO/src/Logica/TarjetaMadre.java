@@ -48,6 +48,8 @@ public class TarjetaMadre extends Componente {
 	public void setTipoRamCompatible(String tipoRamCompatible) {
 		this.tipoRamCompatible = tipoRamCompatible;
 	}
-	
+	public ArrayList <String> getTipoConexDiscoDuro(){
+		return tipoConexDiscoDuro;
+	}
 	
 }

@@ -75,10 +75,29 @@ public class Tienda {
 	public void setFechaGerente(Date fechaGerente) {
 		this.fechaGerente = fechaGerente;
 	}
-
 	// Devuelve el trabajador asignado como gerente.
 	public Trabajador getGerente() {
 		return gerente;
+	}
+
+	// Devuelve los componentes disponibles en el inventario.
+	public ArrayList <Componente> getComponentes(){
+		return componentes;
+	}
+
+	// Devuelve las computadoras registradas en la tienda.
+	public ArrayList <Computadora> getComputadores(){
+		return computadoras;
+	}
+
+	// Agrega una computadora a la tienda.
+	public void agregarComputadora(Computadora computadora){
+		computadoras.add(computadora);
+	}
+
+	// Devuelve los trabajadores registrados en la tienda.
+	public ArrayList <Trabajador> getTrabajadores(){
+		return trabajadores;
 	}
 
 	// Busca un componente por su numero de serie y devuelve su posicion.
@@ -183,5 +202,4 @@ public class Tienda {
 		return asignado;
 	}
 
-	// Habla Marquii
 }
