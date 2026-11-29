@@ -13,6 +13,7 @@ public class Tienda {
 	private ArrayList <Computadora> computadoras;
 	private ArrayList <Trabajador> trabajadores;
 	
+	
 	public Tienda(String nombre, String id, String direccion, String telefono, String nombreGerente, Date fechaGerente){
 		this.setNombre(nombre);
 		this.setId(id);
@@ -61,6 +62,19 @@ public class Tienda {
 	public void setFechaGerente(Date fechaGerente) {
 		this.fechaGerente = fechaGerente;
 	}
+	public ArrayList <Componente> getComponentes(){
+		return componentes;
+	}
+	public ArrayList <Computadora> getComputadores(){
+		return computadoras;
+	}
+	public void agregarComputadora (Computadora computadora){
+		computadoras.add(computadora);
+	}	
+	public ArrayList <Trabajador> getTrabajadores(){
+		return trabajadores;
+	}
 	
+    
 	
 }

@@ -29,4 +29,5 @@ public abstract class Componente {
 	public void setPrecio(float precio){
 		this.precio = precio;
 	}
+	
 }
