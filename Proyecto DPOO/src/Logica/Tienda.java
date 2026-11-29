@@ -135,8 +135,12 @@ public class Tienda {
 
 		if (indice >= 0 && cantidad > 0) {
 			Componente componente = componentes.get(indice);
-			componente.setCant(componente.getCant() + cantidad);
-			registrado = true;
+
+			if (componente.getCant() >= 0
+					&& componente.getCant() <= Integer.MAX_VALUE - cantidad) {
+				componente.setCant(componente.getCant() + cantidad);
+				registrado = true;
+			}
 		}
 
 		return registrado;
