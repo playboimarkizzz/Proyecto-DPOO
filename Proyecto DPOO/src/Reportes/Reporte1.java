@@ -37,7 +37,7 @@ public class Reporte1{
 			if(pedido.getNumSerie() == tienda.getComponentes().get(i).getNumSerie()){
 		       existe = true;
 			}else{
-			   throw new IllegalArgumentException("No se encontró ningún componente como el que desea");
+			   throw new IllegalArgumentException("No se encontro ningun componente como el que desea");
 			}
 		}
     return existe;
