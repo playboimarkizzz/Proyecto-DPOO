@@ -1,4 +1,5 @@
 package Logica;
+import Logica.Componente;
 
 import java.util.ArrayList;
 
@@ -8,7 +9,7 @@ public class Computadora {
 	private int cantCPU;
 	private int cantRAM;
 	private int cantDiscoDuro;
-	private ArrayList <Componente> componentes;
+	private ArrayList <Componente> componentesPC;
 	
 	public Computadora(String nombreProp, float precio, int cantCPU, int cantRAM, int cantDiscoDuro){
 		this.setNombreProp(nombreProp);
@@ -16,7 +17,7 @@ public class Computadora {
 		this.setCantCPU(cantCPU);
 		this.setCantRAM(cantRAM);
 		this.setCantDiscoDuro(cantDiscoDuro);
-		this.componentes = new ArrayList <Componente>();
+		this.componentesPC = new ArrayList <Componente>();
 	}
 
 	public String getNombreProp() {
@@ -57,6 +58,12 @@ public class Computadora {
 
 	public void setCantDiscoDuro(int cantDiscoDuro) {
 		this.cantDiscoDuro = cantDiscoDuro;
+	}
+	public ArrayList <Componente> getComponente(){
+		return componentesPC;
+	}
+	public void agregarComponente (Componente componente){
+		componentesPC.add(componente);
 	}
 	
 }
