@@ -16,16 +16,28 @@ import java.awt.Font;
 import java.awt.Button;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
+import java.util.Date;
 
 import javax.swing.JMenuBar;
 import javax.swing.JMenu;
 import javax.swing.JTextField;
+import javax.swing.JOptionPane;
+
+import Logica.Tienda;
 
 public class MenuReportes extends JDialog {
+	// Contiene los datos que actualiza la opcion de asignar gerente.
+	private final Tienda tienda;
+
 	/**
 	 * Create the dialog.
 	 */
 	public MenuReportes() {
+		this(new Tienda());
+	}
+
+	public MenuReportes(Tienda tienda) {
+		this.tienda = tienda;
 		getContentPane().setBackground(Color.GRAY);
 		getContentPane().setLayout(null);
 		
@@ -108,6 +120,11 @@ public class MenuReportes extends JDialog {
 		getContentPane().add(lblConoceANuestros);
 		
 		Button button_4 = new Button("Asignar Gerente");
+		button_4.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				asignarGerente();
+			}
+		});
 		button_4.setForeground(Color.WHITE);
 		button_4.setBackground(Color.BLACK);
 		button_4.setActionCommand("  REPORTES\r\n");
@@ -121,5 +138,33 @@ public class MenuReportes extends JDialog {
 		lblDecidaCualDe.setBounds(197, 288, 384, 38);
 		getContentPane().add(lblDecidaCualDe);
 		setBounds(100, 100, 623, 466);
+	}
+
+	private void asignarGerente() {
+		JTextField campoNombre = new JTextField(20);
+		int opcion = JOptionPane.showConfirmDialog(
+				this,
+				campoNombre,
+				"Nombre del gerente:",
+				JOptionPane.OK_CANCEL_OPTION,
+				JOptionPane.PLAIN_MESSAGE);
+		String nombre = campoNombre.getText().trim();
+
+		if (opcion == JOptionPane.OK_OPTION && !nombre.isEmpty()) {
+			// Guarda el gerente y la fecha en que fue asignado.
+			tienda.setNombreGerente(nombre);
+			tienda.setFechaGerente(new Date());
+			JOptionPane.showMessageDialog(
+					this,
+					"Gerente asignado: " + nombre,
+					"Asignar gerente",
+					JOptionPane.INFORMATION_MESSAGE);
+		} else if (opcion == JOptionPane.OK_OPTION) {
+			JOptionPane.showMessageDialog(
+					this,
+					"El nombre del gerente no puede estar vacio.",
+					"Asignar gerente",
+					JOptionPane.WARNING_MESSAGE);
+		}
 	}
 }

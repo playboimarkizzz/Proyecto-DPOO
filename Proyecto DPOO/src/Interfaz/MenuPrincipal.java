@@ -15,9 +15,13 @@ import java.awt.Button;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 
+import Logica.Tienda;
+
 public class MenuPrincipal extends JFrame {
 
 	private JPanel contentPane;
+	// Se comparte con la ventana de reportes para conservar los datos de la tienda.
+	private final Tienda tienda;
 
 	/**
 	 * Launch the application.
@@ -39,6 +43,11 @@ public class MenuPrincipal extends JFrame {
 	 * Create the frame.
 	 */
 	public MenuPrincipal() {
+		this(new Tienda());
+	}
+
+	public MenuPrincipal(Tienda tienda) {
+		this.tienda = tienda;
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 601, 443);
 		contentPane = new JPanel();
@@ -59,7 +68,8 @@ public class MenuPrincipal extends JFrame {
 		button.setActionCommand("  REPORTES\r\n");
 		button.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
-				MenuReportes ventana = new MenuReportes();
+				// Se pasa la misma tienda para que los cambios del gerente queden guardados.
+				MenuReportes ventana = new MenuReportes(tienda);
 				ventana.setVisible(true);
 			}
 		});
